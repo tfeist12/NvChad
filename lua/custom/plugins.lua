@@ -136,13 +136,16 @@ local plugins = {
   -- copilot
   {
     "zbirenbaum/copilot.lua",
+    cmd = {
+      "Copilot",
+    },
     config = function()
       require("copilot").setup {
         panel = { enabled = true },
         suggestion = { enabled = false },
       }
     end,
-    lazy = false,
+    lazy = true,
   },
 
   -- copilot cmp
@@ -160,15 +163,16 @@ local plugins = {
     cmd = {
       "CopilotChat",
     },
-    branch = "canary",
+    branch = "main",
     dependencies = {
       { "zbirenbaum/copilot.lua" },
-      { "nvim-lua/plenary.nvim" },
+      { "nvim-lua/plenary.nvim", branch = "master" },
     },
     build = "make tiktoken",
-    opts = {},
+    opts = {
+      context = "buffers",
+    },
     lazy = true,
   },
 }
-
 return plugins

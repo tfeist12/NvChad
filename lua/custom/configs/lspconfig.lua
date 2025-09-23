@@ -5,7 +5,7 @@ local lspconfig = require "lspconfig"
 
 local servers = {
   -- lsp
-  -- https://github.com/neovim/nvim-lspconfig/blob/master/doc/server_configurations.md
+  -- https://github.com/neovim/nvim-lspconfig/blob/master/doc/configs.md
   "lua_ls",
   "bashls",
   "pylsp",
